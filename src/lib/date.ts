@@ -150,6 +150,81 @@ export function addMonths(dateStr: string, monthsToAdd: number): string {
 }
 
 /**
+ * Returns whether a string is a valid pure ISO date ("YYYY-MM-DD").
+ */
+export function isValidISODate(dateStr: string): boolean {
+  try {
+    parseISODate(dateStr);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Returns the first and last day ("YYYY-MM-DD") of a given year/month.
+ */
+export function getMonthBounds(
+  year: number,
+  month: number
+): { start: string; end: string } {
+  return {
+    start: formatISODate({ year, month, day: 1 }),
+    end: formatISODate({ year, month, day: getDaysInMonth(year, month) }),
+  };
+}
+
+/**
+ * Shifts a year/month by a number of months (positive or negative).
+ */
+export function shiftYearMonth(
+  year: number,
+  month: number,
+  delta: number
+): { year: number; month: number } {
+  const total = year * 12 + (month - 1) + delta;
+  return { year: Math.floor(total / 12), month: ((total % 12) + 12) % 12 + 1 };
+}
+
+/**
+ * Compares two year/month pairs. Returns negative, zero, or positive.
+ */
+export function compareYearMonth(
+  a: { year: number; month: number },
+  b: { year: number; month: number }
+): number {
+  return a.year * 12 + a.month - (b.year * 12 + b.month);
+}
+
+/**
+ * Resolves a "YYYY-MM" query param into year/month, falling back to the current local month.
+ */
+export function resolveYearMonthParam(
+  param: string | string[] | undefined,
+  now: Date = new Date()
+): { year: number; month: number } {
+  const value = Array.isArray(param) ? param[0] : param;
+  if (value) {
+    try {
+      return parseYearMonth(value);
+    } catch {
+      // fall through to current month
+    }
+  }
+  return { year: now.getFullYear(), month: now.getMonth() + 1 };
+}
+
+/**
+ * Formats a year/month as a pt-BR label (e.g. "janeiro de 2027").
+ */
+export function formatMonthLabelBR(year: number, month: number): string {
+  return new Intl.DateTimeFormat("pt-BR", {
+    month: "long",
+    year: "numeric",
+  }).format(new Date(year, month - 1, 1));
+}
+
+/**
  * Returns today's local date as "YYYY-MM-DD".
  */
 export function getTodayISODate(now: Date = new Date()): string {

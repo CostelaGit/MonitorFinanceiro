@@ -15,9 +15,9 @@
 
 ## 3. Fluxo de Caixa (Receitas, Despesas e Recorrentes)
 
-- [ ] 3.1 Implementar lógica de projeção mensal (despesas recorrentes ativas respeitando `min(due_day, lastDayOfMonth)` sem duplicar quando houver transação vinculada no mês) e cálculo do resumo mensal, com testes unitários cobrindo mês bissexto, fevereiro e despesas pausadas.
-- [ ] 3.2 Implementar CRUD de categorias, receitas e despesas pontuais (incluindo alternância de status `pending`/`settled` e validação Zod para valores positivos) na rota `/transacoes`, verificando persistência, atualização de totais e rejeição de entradas inválidas.
-- [ ] 3.3 Implementar CRUD e pausa/reativação de despesas recorrentes em `/transacoes`, verificando que contas pausadas deixam de ser projetadas nos meses futuros sem alterar registros históricos.
+- [x] 3.1 Implementar lógica de projeção mensal (despesas recorrentes ativas respeitando `min(due_day, lastDayOfMonth)` sem duplicar quando houver transação vinculada no mês) e cálculo do resumo mensal, com testes unitários cobrindo mês bissexto, fevereiro e despesas pausadas.
+- [x] 3.2 Implementar CRUD de categorias, receitas e despesas pontuais (incluindo alternância de status `pending`/`settled` e validação Zod para valores positivos) na rota `/transacoes`, verificando persistência, atualização de totais e rejeição de entradas inválidas.
+- [x] 3.3 Implementar CRUD e pausa/reativação de despesas recorrentes em `/transacoes`, verificando que contas pausadas deixam de ser projetadas nos meses futuros sem alterar registros históricos.
 
 ## 4. Controle de Dívidas e Previsão de Quitação
 

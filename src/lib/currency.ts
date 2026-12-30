@@ -78,6 +78,17 @@ export function parseBRLToCents(input: string): number | null {
 }
 
 /**
+ * Formats integer cents as an editable pt-BR input value (e.g. 150025 -> "1500,25").
+ */
+export function centsToInputValue(cents: number | bigint): string {
+  const numericValue = typeof cents === "bigint" ? Number(cents) : cents;
+  if (!Number.isFinite(numericValue)) {
+    throw new Error("Invalid cents value");
+  }
+  return (numericValue / 100).toFixed(2).replace(".", ",");
+}
+
+/**
  * Converts a decimal currency value (e.g. 12.34) to integer cents (1234).
  */
 export function decimalToCents(value: number): number {

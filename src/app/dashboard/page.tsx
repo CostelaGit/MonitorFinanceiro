@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { LogoutButton } from "@/components/auth/logout-button";
 
 export default function DashboardPage() {
@@ -9,9 +10,15 @@ export default function DashboardPage() {
             Dashboard
           </h1>
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-            Área autenticada configurada. Os módulos de fluxo de caixa, dívidas,
-            patrimônio e calendário serão adicionados nas próximas etapas.
+            Área autenticada configurada. Os módulos de dívidas, patrimônio e
+            calendário serão adicionados nas próximas etapas.
           </p>
+          <Link
+            href="/transacoes"
+            className="mt-3 inline-flex text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
+          >
+            Ir para Transações →
+          </Link>
         </div>
         <LogoutButton />
       </div>

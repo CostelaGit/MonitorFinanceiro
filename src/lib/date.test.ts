@@ -2,6 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   addMonths,
   clampDueDay,
+  getMonthBounds,
+  isValidISODate,
+  resolveYearMonthParam,
+  shiftYearMonth,
   formatDateBR,
   formatISODate,
   getDaysInMonth,
@@ -47,6 +51,22 @@ describe("date helpers", () => {
     expect(resolveDueDate(2026, 2, 31)).toBe("2026-02-28");
     expect(resolveDueDate(2024, 2, 30)).toBe("2024-02-29");
     expect(resolveDueDate(2026, 5, 10)).toBe("2026-05-10");
+  });
+
+  it("handles month bounds, shifting and query params", () => {
+    expect(getMonthBounds(2028, 2)).toEqual({
+      start: "2028-02-01",
+      end: "2028-02-29",
+    });
+    expect(shiftYearMonth(2027, 1, -1)).toEqual({ year: 2026, month: 12 });
+    expect(shiftYearMonth(2026, 12, 1)).toEqual({ year: 2027, month: 1 });
+    expect(resolveYearMonthParam("2027-03")).toEqual({ year: 2027, month: 3 });
+    expect(resolveYearMonthParam("invalid", new Date(2026, 11, 30))).toEqual({
+      year: 2026,
+      month: 12,
+    });
+    expect(isValidISODate("2027-02-29")).toBe(false);
+    expect(isValidISODate("2028-02-29")).toBe(true);
   });
 
   it("adds months safely across year boundaries and shorter months", () => {

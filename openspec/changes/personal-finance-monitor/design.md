@@ -30,8 +30,9 @@ O repositório `MonitorFinanceiro` é greenfield (contém apenas `openspec/`). A
 - **Decisão:** Next.js (App Router) + TypeScript + Tailwind CSS + Recharts + Lucide Icons + Zod.
 - **Alternativas consideradas:** Expo (React Native + Web) — descartado pelo usuário em favor de Web App/PWA pela simplicidade de deploy e acesso imediato no navegador.
 - **Estrutura de rotas:**
-  - `/login` e `/signup` — autenticação (públicas)
-  - `/` — Dashboard (resumo mensal, próxima dívida a quitar, evolução patrimonial recente, próximos vencimentos)
+  - `/` — Landing page pública institucional para recrutadores (sempre acessível; exibe botão "Ir para o Dashboard" quando há sessão ativa)
+  - `/login` e `/signup` — autenticação (públicas; redirecionam para `/dashboard` após login/cadastro)
+  - `/dashboard` — Dashboard autenticado (resumo mensal, próxima dívida a quitar, evolução patrimonial recente, próximos vencimentos)
   - `/transacoes` — receitas, despesas pontuais e gestão de despesas recorrentes
   - `/dividas` — dívidas parceladas, status das parcelas e projeção de quitação
   - `/patrimonio` — ativos, snapshots/aportes e gráfico de evolução
@@ -69,6 +70,11 @@ O repositório `MonitorFinanceiro` é greenfield (contém apenas `openspec/`). A
 ### 7. PWA
 - **Decisão:** Usar `src/app/manifest.ts` nativo do Next.js App Router, ícones PNG (`192x192` e `512x512`) e metadados `appleWebApp` / `themeColor` no `layout.tsx`.
 - **Nota:** Não incluir service worker complexo de cache de dados autenticados no MVP para evitar vazamento ou exibição de saldos obsoletos; focar em instalabilidade e carregamento rápido.
+
+### 8. Landing Page para Recrutadores e Metadados do Autor
+- **Decisão:** Centralizar todas as informações de perfil/portfólio (nome, cargo, bio, URLs de GitHub, LinkedIn, repositório e e-mail/portfólio) em `src/lib/site-config.ts` com placeholders claros.
+- **Alternativa considerada:** Variáveis de ambiente ou CMS — descartado por excesso de complexidade para metadados estáticos de portfólio que podem ser editados diretamente no repositório.
+- **Comportamento:** A rota `/` permanece sempre pública e renderiza seções enxutas (hero, funcionalidades, stack/arquitetura, sobre o autor e rodapé). Quando o usuário possui sessão ativa, o CTA principal muda para "Ir para o Dashboard" (`/dashboard`). Links opcionais vazios são omitidos da renderização.
 
 ## Risks / Trade-offs
 

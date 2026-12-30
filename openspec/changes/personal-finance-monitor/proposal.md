@@ -12,11 +12,13 @@ O usuário precisa de uma aplicação pessoal centralizada para registrar receit
 - Cadastro de **dívidas com prazo/parcelamento** (valor da parcela, total de parcelas, data de início/vencimento) para permitir o cálculo automático de **quando cada dívida e o conjunto total serão quitados**, com acompanhamento de parcelas pagas/pendentes. *(Nota: na confirmação de escopo, o usuário selecionou despesas recorrentes; incluímos também dívidas parceladas fixas sem juros porque o pedido original exige explicitamente a verificação de término das dívidas. Empréstimos com juros/amortização composta e fechamento de fatura de cartão ficam fora do MVP.)*
 - Registro manual de **saldos e aportes de patrimônio/investimentos** por categoria ou ativo, com visualização gráfica da evolução ao longo do tempo.
 - **Visualizador de calendário mensal** consolidando receitas, despesas lançadas, vencimentos de contas recorrentes e parcelas de dívidas por dia.
+- **Landing page pública para recrutadores na rota `/`** apresentando a proposta do projeto, funcionalidades, stack e arquitetura técnica, links/informações configuráveis do autor (GitHub, LinkedIn, contato) e CTAs para `/login`, `/signup` ou `/dashboard` (quando já autenticado). O Dashboard autenticado passa a residir em `/dashboard`.
 
 ## Capabilities
 
 ### New Capabilities
 
+- `landing-page`: Página inicial pública (`/`) voltada para recrutadores, exibindo visão geral do projeto, funcionalidades, stack/arquitetura, links configuráveis do autor e navegação para login/cadastro ou dashboard.
 - `user-auth`: Autenticação de usuário (cadastro, login, logout e sessão persistente) via Supabase Auth, garantindo acesso privado e isolado aos dados financeiros via RLS.
 - `cashflow-tracking`: Gerenciamento de receitas, despesas pontuais e despesas recorrentes mensais, com categorias, status (pago/pendente/recebido) e resumo mensal de fluxo de caixa.
 - `debt-payoff`: Gerenciamento de dívidas parceladas/com prazo determinado, marcação de parcelas pagas e cálculo da previsão de quitação (meses restantes, saldo devedor e data estimada de término por dívida e consolidado).

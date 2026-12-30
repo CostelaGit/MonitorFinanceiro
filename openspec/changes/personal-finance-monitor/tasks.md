@@ -9,9 +9,9 @@
 
 ## 2. Banco de Dados Supabase e Autenticação
 
-- [ ] 2.1 Criar migration SQL inicial em `supabase/migrations/` definindo tabelas (`categories`, `transactions`, `recurring_expenses`, `debts`, `debt_installments`, `assets`, `asset_snapshots`), constraints, índices e políticas RLS isolando dados por `(select auth.uid()) = user_id`; validar sintaxe SQL revisando PKs, FKs, `ON DELETE CASCADE` e políticas CRUD para cada tabela.
-- [ ] 2.2 Configurar clientes Supabase SSR (browser/server) e proteção de rotas no middleware/proxy para manter `/`, `/login` e `/signup` públicos e redirecionar usuários não autenticados em `/dashboard`, `/transacoes`, `/dividas`, `/patrimonio` e `/calendario` para `/login`; verificar via build e teste de rota que páginas privadas exigem sessão e `/` abre sem login.
-- [ ] 2.3 Implementar páginas `/login` e `/signup` com validação Zod, mensagens de erro seguras, redirecionamento pós-login para `/dashboard` e ação de logout; verificar fluxos de renderização, validação de formulário e redirecionamento.
+- [x] 2.1 Criar migration SQL inicial em `supabase/migrations/` definindo tabelas (`categories`, `transactions`, `recurring_expenses`, `debts`, `debt_installments`, `assets`, `asset_snapshots`), constraints, índices e políticas RLS isolando dados por `(select auth.uid()) = user_id`; validar sintaxe SQL revisando PKs, FKs, `ON DELETE CASCADE` e políticas CRUD para cada tabela.
+- [x] 2.2 Configurar clientes Supabase SSR (browser/server) e proteção de rotas no middleware/proxy para manter `/`, `/login` e `/signup` públicos e redirecionar usuários não autenticados em `/dashboard`, `/transacoes`, `/dividas`, `/patrimonio` e `/calendario` para `/login`; verificar via build e teste de rota que páginas privadas exigem sessão e `/` abre sem login.
+- [x] 2.3 Implementar páginas `/login` e `/signup` com validação Zod, mensagens de erro seguras, redirecionamento pós-login para `/dashboard` e ação de logout; verificar fluxos de renderização, validação de formulário e redirecionamento.
 
 ## 3. Fluxo de Caixa (Receitas, Despesas e Recorrentes)
 

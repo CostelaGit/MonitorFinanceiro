@@ -1,7 +1,6 @@
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { CalendarView } from "@/components/calendar/calendar-view";
 import { MonthNav } from "@/components/cashflow/month-nav";
+import { AppShell } from "@/components/layout/app-shell";
 import { buildMonthlyCalendarEvents } from "@/lib/calendar/events";
 import { getCalendarMonthData } from "@/lib/calendar/queries";
 import { projectRecurringExpenses } from "@/lib/cashflow/projection";
@@ -51,24 +50,19 @@ export default async function CalendarioPage({
   });
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6 dark:bg-slate-950">
-      <div className="mx-auto max-w-6xl space-y-6">
-        <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-            >
-              <ArrowLeft className="h-3 w-3" aria-hidden="true" /> Dashboard
-            </Link>
-            <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Calendário Financeiro
-            </h1>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
-              Visualize entradas, gastos, contas recorrentes e parcelas de
-              dívidas por dia.
-            </p>
-          </div>
+    <AppShell>
+      <main className="px-4 py-6 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-6">
+          <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                Calendário Financeiro
+              </h1>
+              <p className="text-sm text-slate-600 dark:text-slate-400">
+                Visualize entradas, gastos, contas recorrentes e parcelas de
+                dívidas por dia.
+              </p>
+            </div>
           <MonthNav
             year={year}
             month={month}
@@ -86,7 +80,8 @@ export default async function CalendarioPage({
           todayDate={todayDate}
           events={events}
         />
-      </div>
-    </main>
+        </div>
+      </main>
+    </AppShell>
   );
 }

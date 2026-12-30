@@ -1,9 +1,9 @@
-import { ArrowLeft, PieChart, TrendingUp } from "lucide-react";
-import Link from "next/link";
+import { PieChart, TrendingUp } from "lucide-react";
 import {
   createAssetAction,
   upsertSnapshotAction,
 } from "@/app/patrimonio/actions";
+import { AppShell } from "@/components/layout/app-shell";
 import { AssetForm } from "@/components/net-worth/asset-form";
 import { AssetList } from "@/components/net-worth/asset-list";
 import { NetWorthChart } from "@/components/net-worth/net-worth-chart";
@@ -30,23 +30,18 @@ export default async function PatrimonioPage() {
   const firstActiveAsset = data.assets.find((a) => a.is_active);
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6 dark:bg-slate-950">
-      <div className="mx-auto max-w-6xl space-y-6">
-        <header>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-          >
-            <ArrowLeft className="h-3 w-3" aria-hidden="true" /> Dashboard
-          </Link>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Patrimônio e Investimentos
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Registre saldos e aportes manuais e acompanhe a evolução do seu
-            patrimônio.
-          </p>
-        </header>
+    <AppShell>
+      <main className="px-4 py-6 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-6">
+          <header>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Patrimônio e Investimentos
+            </h1>
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              Registre saldos e aportes manuais e acompanhe a evolução do seu
+              patrimônio.
+            </p>
+          </header>
 
         <section
           aria-label="Resumo patrimonial"
@@ -191,7 +186,8 @@ export default async function PatrimonioPage() {
             </section>
           </div>
         </div>
-      </div>
-    </main>
+        </div>
+      </main>
+    </AppShell>
   );
 }

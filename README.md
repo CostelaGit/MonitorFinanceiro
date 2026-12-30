@@ -70,4 +70,15 @@ Acesse `http://localhost:3000`.
 
 ## Status do Projeto
 
-Setup base concluído (seção 1 de `openspec/changes/personal-finance-monitor/tasks.md`). Especificações e planejamento completo em `openspec/`.
+Implementação do MVP concluída (`personal-finance-monitor`). Especificações e planejamento em `openspec/`.
+
+## Checklist: Conectar Supabase e Testar Sincronização
+
+1. **Criar projeto no Supabase** e copiar `Project URL` e `anon public key` em `Project Settings -> API` para `.env.local` (baseado em `.env.example`).
+2. **Aplicar a migration inicial** executando o conteúdo de `supabase/migrations/20261230200000_init_schema.sql` no SQL Editor do Supabase (ou via `supabase db push` / MCP).
+3. **Publicar ou expor na rede** (ex.: deploy na Vercel com `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` configuradas).
+4. **Testar sincronização entre dispositivos:**
+   - Acesse a aplicação no computador, crie uma conta em `/signup` e faça login em `/login`.
+   - Registre uma receita, despesa ou dívida no computador.
+   - Abra a mesma URL no celular, faça login com a mesma conta e confirme que os dados aparecem imediatamente.
+   - Instale como PWA pelo navegador do celular ("Adicionar à tela inicial") e valide a navegação em tela cheia (`standalone`).

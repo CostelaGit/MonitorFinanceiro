@@ -36,16 +36,16 @@
 
 ## 7. Landing Page, Dashboard, Layout Mobile-First e PWA
 
-- [ ] 7.1 Criar `src/lib/site-config.ts` com placeholders editáveis de autor/recrutador (nome, cargo, bio, GitHub, LinkedIn, repositório, e-mail/portfólio opcionais) e helper para filtrar links vazios, acompanhado de teste unitário validando omissão de links vazios.
-- [ ] 7.2 Implementar landing page pública institucional enxuta na rota `/` (hero, funcionalidades, stack/arquitetura, sobre o autor/links e CTAs para `/login`, `/signup` ou `/dashboard` quando autenticado), verificando renderização sem login, estado autenticado e ausência de overflow em 360px.
-- [ ] 7.3 Implementar Dashboard `/dashboard` consolidando resumo do mês, próxima dívida a quitar / data geral de quitação, patrimônio atual com variação recente e próximos vencimentos do calendário, verificando carregamento sem erros em conta vazia e com dados.
-- [ ] 7.4 Implementar shell responsivo nas rotas autenticadas com barra lateral no desktop (`>= 768px`) e barra de navegação inferior no mobile (`< 768px`) cobrindo Dashboard (`/dashboard`), Transações, Dívidas, Patrimônio e Calendário, verificando ausência de overflow horizontal a partir de 360px.
-- [ ] 7.5 Configurar `src/app/manifest.ts`, ícones (`192x192` e `512x512`), `themeColor` e metadados `appleWebApp` no layout raiz; verificar que o endpoint `/manifest.webmanifest` retorna JSON válido com `display: "standalone"`.
+- [x] 7.1 Criar `src/lib/site-config.ts` com placeholders editáveis de autor/recrutador (nome, cargo, bio, GitHub, LinkedIn, repositório, e-mail/portfólio opcionais) e helper para filtrar links vazios, acompanhado de teste unitário validando omissão de links vazios.
+- [x] 7.2 Implementar landing page pública institucional enxuta na rota `/` (hero, funcionalidades, stack/arquitetura, sobre o autor/links e CTAs para `/login`, `/signup` ou `/dashboard` quando autenticado), verificando renderização sem login, estado autenticado e ausência de overflow em 360px.
+- [x] 7.3 Implementar Dashboard `/dashboard` consolidando resumo do mês, próxima dívida a quitar / data geral de quitação, patrimônio atual com variação recente e próximos vencimentos do calendário, verificando carregamento sem erros em conta vazia e com dados.
+- [x] 7.4 Implementar shell responsivo nas rotas autenticadas com barra lateral no desktop (`>= 768px`) e barra de navegação inferior no mobile (`< 768px`) cobrindo Dashboard (`/dashboard`), Transações, Dívidas, Patrimônio e Calendário, verificando ausência de overflow horizontal a partir de 360px.
+- [x] 7.5 Configurar `src/app/manifest.ts`, ícones (`192x192` e `512x512`), `themeColor` e metadados `appleWebApp` no layout raiz; verificar que o endpoint `/manifest.webmanifest` retorna JSON válido com `display: "standalone"`.
 
 ## 8. Verificação Integrada
 
-- [ ] 8.1 Executar `npm run lint`, `npm test` e `npm run build` em conjunto, corrigindo quaisquer erros ou avisos de tipagem e build.
-- [ ] 8.2 Validar os requisitos de UX responsiva (mobile 360px e desktop) e confirmar em checklist no `README.md` como conectar o projeto Supabase e testar sincronização entre dois dispositivos.
+- [x] 8.1 Executar `npm run lint`, `npm test` e `npm run build` em conjunto, corrigindo quaisquer erros ou avisos de tipagem e build.
+- [x] 8.2 Validar os requisitos de UX responsiva (mobile 360px e desktop) e confirmar em checklist no `README.md` como conectar o projeto Supabase e testar sincronização entre dois dispositivos.
 
 ## Workflow follow-up
 

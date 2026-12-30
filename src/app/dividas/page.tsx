@@ -1,6 +1,5 @@
-import { ArrowLeft } from "lucide-react";
-import Link from "next/link";
 import { createDebtAction } from "@/app/dividas/actions";
+import { AppShell } from "@/components/layout/app-shell";
 import { DebtCreateForm } from "@/components/debts/debt-form";
 import { DebtList } from "@/components/debts/debt-list";
 import { DebtSummaryCards } from "@/components/debts/debt-summary-cards";
@@ -35,23 +34,18 @@ export default async function DividasPage() {
   const summary = computeConsolidatedDebtSummary(projections);
 
   return (
-    <main className="min-h-screen bg-slate-50 px-4 py-6 sm:px-6 dark:bg-slate-950">
-      <div className="mx-auto max-w-6xl space-y-6">
-        <header>
-          <Link
-            href="/dashboard"
-            className="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
-          >
-            <ArrowLeft className="h-3 w-3" aria-hidden="true" /> Dashboard
-          </Link>
-          <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-            Dívidas e Previsão de Quitação
-          </h1>
-          <p className="text-sm text-slate-600 dark:text-slate-400">
-            Acompanhe parcelas pagas, saldo devedor e quando cada dívida será
-            finalizada.
-          </p>
-        </header>
+    <AppShell>
+      <main className="px-4 py-6 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-6">
+          <header>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Dívidas e Previsão de Quitação
+            </h1>
+            <p className="text-sm text-slate-600 dark:text-slate-400">
+              Acompanhe parcelas pagas, saldo devedor e quando cada dívida será
+              finalizada.
+            </p>
+          </header>
 
         <DebtSummaryCards summary={summary} />
 
@@ -90,7 +84,8 @@ export default async function DividasPage() {
             />
           </section>
         </div>
-      </div>
-    </main>
+        </div>
+      </main>
+    </AppShell>
   );
 }

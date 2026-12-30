@@ -21,13 +21,13 @@
 
 ## 4. Controle de Dívidas e Previsão de Quitação
 
-- [ ] 4.1 Implementar função pura de geração do cronograma de parcelas e cálculo de previsão de quitação (meses restantes, saldo devedor, data de término por dívida e data consolidada livre de dívidas), com testes unitários cobrindo dívida com parcelas já pagas, múltiplas dívidas e estado quitado.
-- [ ] 4.2 Implementar CRUD de dívidas parceladas, geração em lote em `debt_installments`, marcação/reversão de parcelas pagas e barra de progresso na rota `/dividas`, verificando atualização do saldo devedor, transição para `Quitada` e data geral de término.
+- [x] 4.1 Implementar função pura de geração do cronograma de parcelas e cálculo de previsão de quitação (meses restantes, saldo devedor, data de término por dívida e data consolidada livre de dívidas), com testes unitários cobrindo dívida com parcelas já pagas, múltiplas dívidas e estado quitado.
+- [x] 4.2 Implementar CRUD de dívidas parceladas, geração em lote em `debt_installments`, marcação/reversão de parcelas pagas e barra de progresso na rota `/dividas`, verificando atualização do saldo devedor, transição para `Quitada` e data geral de término.
 
 ## 5. Evolução de Patrimônio e Investimentos
 
-- [ ] 5.1 Implementar cálculo de série temporal patrimonial com carry-forward do último saldo de cada ativo ativo e filtro por janela de tempo (`3m`, `6m`, `12m`, `all`), com testes unitários validando ativos atualizados em datas distintas e variação entre períodos.
-- [ ] 5.2 Implementar CRUD de ativos, registro/edição de snapshots de saldo e aportes (rejeitando valores negativos), quebra por classe de ativo e gráfico interativo (Recharts) na rota `/patrimonio`, verificando estado vazio e atualização do gráfico após novo snapshot.
+- [x] 5.1 Implementar cálculo de série temporal patrimonial com carry-forward do último saldo de cada ativo ativo e filtro por janela de tempo (`3m`, `6m`, `12m`, `all`), com testes unitários validando ativos atualizados em datas distintas e variação entre períodos.
+- [x] 5.2 Implementar CRUD de ativos, registro/edição de snapshots de saldo e aportes (rejeitando valores negativos), quebra por classe de ativo e gráfico interativo (Recharts) na rota `/patrimonio`, verificando estado vazio e atualização do gráfico após novo snapshot.
 
 ## 6. Visualizador de Calendário Financeiro
 

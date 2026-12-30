@@ -13,12 +13,26 @@ export default function DashboardPage() {
             Área autenticada configurada. Os módulos de dívidas, patrimônio e
             calendário serão adicionados nas próximas etapas.
           </p>
-          <Link
-            href="/transacoes"
-            className="mt-3 inline-flex text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
-          >
-            Ir para Transações →
-          </Link>
+          <div className="mt-3 flex flex-wrap gap-4">
+            <Link
+              href="/transacoes"
+              className="inline-flex text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
+            >
+              Ir para Transações →
+            </Link>
+            <Link
+              href="/dividas"
+              className="inline-flex text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
+            >
+              Ir para Dívidas →
+            </Link>
+            <Link
+              href="/patrimonio"
+              className="inline-flex text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
+            >
+              Ir para Patrimônio →
+            </Link>
+          </div>
         </div>
         <LogoutButton />
       </div>

@@ -2,10 +2,10 @@
 
 ## 1. Setup do Projeto e Configuração Base
 
-- [ ] 1.1 Inicializar projeto Next.js (App Router, TypeScript, Tailwind CSS, ESLint) no diretório raiz `MonitorFinanceiro` e verificar que `npm run build` conclui sem erros.
-- [ ] 1.2 Instalar dependências principais (`@supabase/supabase-js`, `@supabase/ssr`, `zod`, `recharts`, `lucide-react`) e configurar runner de testes unitários (`vitest`), verificando instalação e execução de `npm test`.
-- [ ] 1.3 Criar helpers de moeda (conversão BRL <-> centavos `bigint`/`number`) e datas puras (`YYYY-MM-DD` sem desvio de fuso horário, ajuste de `due_day` para o último dia do mês), acompanhados de testes unitários passando em `npm test`.
-- [ ] 1.4 Adicionar `.env.example` com `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`, e documentar instruções iniciais de configuração no `README.md`, verificando que ambos os arquivos existem e descrevem o passo a passo.
+- [x] 1.1 Inicializar projeto Next.js (App Router, TypeScript, Tailwind CSS, ESLint) no diretório raiz `MonitorFinanceiro` e verificar que `npm run build` conclui sem erros.
+- [x] 1.2 Instalar dependências principais (`@supabase/supabase-js`, `@supabase/ssr`, `zod`, `recharts`, `lucide-react`) e configurar runner de testes unitários (`vitest`), verificando instalação e execução de `npm test`.
+- [x] 1.3 Criar helpers de moeda (conversão BRL <-> centavos `bigint`/`number`) e datas puras (`YYYY-MM-DD` sem desvio de fuso horário, ajuste de `due_day` para o último dia do mês), acompanhados de testes unitários passando em `npm test`.
+- [x] 1.4 Adicionar `.env.example` com `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY`, e documentar instruções iniciais de configuração no `README.md`, verificando que ambos os arquivos existem e descrevem o passo a passo.
 
 ## 2. Banco de Dados Supabase e Autenticação
 

@@ -31,8 +31,8 @@
 
 ## 6. Visualizador de Calendário Financeiro
 
-- [ ] 6.1 Implementar agregador de eventos diários unificando receitas, despesas pontuais, despesas recorrentes projetadas/liquidadas e parcelas de dívidas por `YYYY-MM-DD`, com testes unitários cobrindo filtros por tipo e cálculo do saldo líquido do dia.
-- [ ] 6.2 Implementar grade mensal interativa, navegação entre meses, filtros por tipo e painel/drawer de detalhamento diário (incluindo atalho para adicionar lançamento na data selecionada) na rota `/calendario`, verificando responsividade em 360px e desktop.
+- [x] 6.1 Implementar agregador de eventos diários unificando receitas, despesas pontuais, despesas recorrentes projetadas/liquidadas e parcelas de dívidas por `YYYY-MM-DD`, com testes unitários cobrindo filtros por tipo e cálculo do saldo líquido do dia.
+- [x] 6.2 Implementar grade mensal interativa, navegação entre meses, filtros por tipo e painel/drawer de detalhamento diário (incluindo atalho para adicionar lançamento na data selecionada) na rota `/calendario`, verificando responsividade em 360px e desktop.
 
 ## 7. Landing Page, Dashboard, Layout Mobile-First e PWA
 

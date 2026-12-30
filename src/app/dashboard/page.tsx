@@ -32,6 +32,12 @@ export default function DashboardPage() {
             >
               Ir para Patrimônio →
             </Link>
+            <Link
+              href="/calendario"
+              className="inline-flex text-sm font-medium text-teal-700 hover:underline dark:text-teal-400"
+            >
+              Ir para Calendário →
+            </Link>
           </div>
         </div>
         <LogoutButton />

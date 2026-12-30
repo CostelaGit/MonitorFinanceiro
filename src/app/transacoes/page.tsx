@@ -23,6 +23,7 @@ import {
   formatISODate,
   formatYearMonth,
   getTodayISODate,
+  isValidISODate,
   resolveYearMonthParam,
 } from "@/lib/date";
 
@@ -40,9 +41,12 @@ export default async function TransacoesPage({
   const { year, month } = resolveYearMonthParam(params.mes, now);
   const isCurrentMonth = year === now.getFullYear() && month === now.getMonth() + 1;
   const yearMonth = formatYearMonth(year, month);
-  const defaultDate = isCurrentMonth
+  const dateParam = Array.isArray(params.data) ? params.data[0] : params.data;
+  const fallbackDate = isCurrentMonth
     ? getTodayISODate(now)
     : formatISODate({ year, month, day: 1 });
+  const defaultDate =
+    dateParam && isValidISODate(dateParam) ? dateParam : fallbackDate;
 
   const data = await getCashflowMonthData(year, month);
   const projected = projectRecurringExpenses(

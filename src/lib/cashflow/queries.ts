@@ -35,7 +35,7 @@ export async function getCashflowMonthData(
     supabase
       .from("recurring_expenses")
       .select(
-        "id, description, amount_cents, due_day, is_active, start_date, category_id"
+        "id, type, description, amount_cents, due_day, is_active, start_date, category_id"
       )
       .order("due_day"),
     supabase

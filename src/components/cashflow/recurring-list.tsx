@@ -36,7 +36,7 @@ export function RecurringList({
   if (recurringExpenses.length === 0) {
     return (
       <p className="rounded-xl border border-dashed border-slate-300 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
-        Nenhuma despesa recorrente. Cadastre contas fixas como aluguel, internet e assinaturas.
+        Nenhum item recorrente. Cadastre receitas ou contas fixas como salário, aluguel e internet.
       </p>
     );
   }
@@ -49,6 +49,7 @@ export function RecurringList({
           ? categoryById.get(recurring.category_id)
           : undefined;
 
+        const isIncome = recurring.type === "income";
         let badge: { label: string; className: string };
         if (!recurring.is_active && !entry) {
           badge = {
@@ -62,7 +63,7 @@ export function RecurringList({
           };
         } else if (entry.status === "settled") {
           badge = {
-            label: "Paga",
+            label: isIncome ? "Recebida" : "Paga",
             className:
               "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300",
           };
@@ -90,13 +91,22 @@ export function RecurringList({
                   <p className="truncate text-sm font-medium text-slate-900 dark:text-white">
                     {recurring.description}
                   </p>
-                  <p className="text-sm font-semibold tabular-nums text-red-600 dark:text-red-400">
+                  <p
+                    className={`text-sm font-semibold tabular-nums ${
+                      isIncome
+                        ? "text-emerald-700 dark:text-emerald-400"
+                        : "text-red-600 dark:text-red-400"
+                    }`}
+                  >
+                    {isIncome ? "+" : "-"}
                     {formatCentsToBRL(entry?.amountCents ?? recurring.amount_cents)}
                   </p>
                 </div>
                 <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400">
                   <span>
-                    {entry ? `Vence ${formatDateBR(entry.dueDate)}` : `Todo dia ${recurring.due_day}`}
+                    {entry
+                      ? `${isIncome ? "Previsto" : "Vence"} ${formatDateBR(entry.dueDate)}`
+                      : `Todo dia ${recurring.due_day}`}
                   </span>
                   <span>·</span>
                   <span>{category?.name ?? "Sem categoria"}</span>
@@ -114,8 +124,8 @@ export function RecurringList({
                     <button
                       type="submit"
                       className={iconButtonClass}
-                      aria-label="Marcar como paga neste mês"
-                      title="Marcar como paga neste mês"
+                      aria-label={isIncome ? "Marcar como recebida neste mês" : "Marcar como paga neste mês"}
+                      title={isIncome ? "Marcar como recebida neste mês" : "Marcar como paga neste mês"}
                     >
                       <Check className="h-4 w-4" aria-hidden="true" />
                     </button>
@@ -177,6 +187,7 @@ export function RecurringList({
                   idPrefix={`edit-rec-${recurring.id}`}
                   submitLabel="Salvar alterações"
                   defaults={{
+                    type: recurring.type,
                     description: recurring.description,
                     amount: centsToInputValue(recurring.amount_cents),
                     dueDay: String(recurring.due_day),

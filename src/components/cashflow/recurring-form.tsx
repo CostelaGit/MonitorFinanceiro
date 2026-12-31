@@ -11,6 +11,7 @@ import type { Category } from "@/lib/cashflow/types";
 import { INITIAL_FORM_STATE, type FormActionState } from "@/lib/forms";
 
 export interface RecurringFormDefaults {
+  type?: string;
   description: string;
   amount: string;
   dueDay: string;
@@ -34,13 +35,38 @@ export function RecurringForm({
   idPrefix,
 }: RecurringFormProps) {
   const [state, formAction, isPending] = useActionState(action, INITIAL_FORM_STATE);
-  const values = { ...defaults, ...state.values };
+  const values = { type: "expense", ...defaults, ...state.values };
   const errors = state.fieldErrors ?? {};
-  const expenseCategories = categories.filter((c) => c.kind === "expense");
+  const selectableCategories = categories.filter((c) => c.kind !== "debt");
 
   return (
     <form action={formAction} className="space-y-3" noValidate>
       <FormFeedback state={state} />
+
+      <fieldset>
+        <legend className={labelClass}>Tipo</legend>
+        <div className="mt-1 grid grid-cols-2 gap-2">
+          {[
+            { value: "expense", label: "Despesa" },
+            { value: "income", label: "Receita" },
+          ].map((option) => (
+            <label
+              key={option.value}
+              className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm has-[:checked]:border-teal-600 has-[:checked]:bg-teal-50 has-[:checked]:font-semibold has-[:checked]:text-teal-800 dark:border-slate-700 dark:has-[:checked]:bg-teal-950/40 dark:has-[:checked]:text-teal-300"
+            >
+              <input
+                type="radio"
+                name="type"
+                value={option.value}
+                defaultChecked={values.type === option.value}
+                className="sr-only"
+              />
+              {option.label}
+            </label>
+          ))}
+        </div>
+        <FieldError errors={errors.type} />
+      </fieldset>
 
       <div>
         <label htmlFor={`${idPrefix}-description`} className={labelClass}>
@@ -51,7 +77,7 @@ export function RecurringForm({
           name="description"
           defaultValue={values.description}
           className={inputClass}
-          placeholder="Ex.: Aluguel, Internet, Streaming"
+          placeholder="Ex.: Salário, Aluguel, Internet"
           maxLength={120}
         />
         <FieldError errors={errors.description} />
@@ -74,7 +100,7 @@ export function RecurringForm({
         </div>
         <div>
           <label htmlFor={`${idPrefix}-due`} className={labelClass}>
-            Dia do vencimento
+            Dia padrão do mês
           </label>
           <input
             id={`${idPrefix}-due`}
@@ -114,7 +140,7 @@ export function RecurringForm({
             className={inputClass}
           >
             <option value="">Sem categoria</option>
-            {expenseCategories.map((category) => (
+            {selectableCategories.map((category) => (
               <option key={category.id} value={category.id}>
                 {category.name}
               </option>

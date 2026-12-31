@@ -49,6 +49,7 @@ const projectedRecurring: ProjectedRecurringExpense[] = [
   {
     recurring: {
       id: "rec-1",
+      type: "expense",
       description: "Aluguel",
       amount_cents: 150000,
       due_day: 10,
@@ -132,6 +133,45 @@ describe("calendar events aggregator", () => {
     const emptyDay = computeDailySummary(events, "2027-01-20");
     expect(emptyDay.events).toHaveLength(0);
     expect(emptyDay.netCents).toBe(0);
+  });
+
+  it("treats recurring income as an inflow event", () => {
+    const events = buildMonthlyCalendarEvents({
+      year: 2027,
+      month: 2,
+      transactions: [],
+      projectedRecurring: [
+        {
+          recurring: {
+            id: "rec-sal",
+            type: "income",
+            description: "Salário",
+            amount_cents: 500000,
+            due_day: 5,
+            is_active: true,
+            start_date: "2027-01-03",
+            category_id: null,
+          },
+          dueDate: "2027-02-05",
+          amountCents: 500000,
+          status: "pending",
+          linkedTransactionId: null,
+          isProjected: true,
+        },
+      ],
+      debtInstallments: [],
+    });
+
+    expect(events).toHaveLength(1);
+    expect(events[0]).toMatchObject({
+      kind: "recurring",
+      direction: "inflow",
+      date: "2027-02-05",
+      isProjected: true,
+    });
+    const day5 = computeDailySummary(events, "2027-02-05");
+    expect(day5.inflowsCents).toBe(500000);
+    expect(day5.outflowsCents).toBe(0);
   });
 
   it("builds a Sunday-first padded month grid", () => {

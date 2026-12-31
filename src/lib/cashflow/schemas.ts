@@ -38,16 +38,52 @@ const descriptionField = z
   .min(1, "Informe a descrição.")
   .max(120, "Use no máximo 120 caracteres.");
 
-export const transactionSchema = z.object({
-  type: z.enum(["income", "expense"], { message: "Tipo inválido." }),
-  description: descriptionField,
-  amount: amountField,
-  occurredOn: dateField,
-  categoryId: optionalCategoryField,
-  status: z.enum(["pending", "settled"], { message: "Status inválido." }),
-});
+export const transactionSchema = z
+  .object({
+    type: z.enum(["income", "expense"], { message: "Tipo inválido." }),
+    description: descriptionField,
+    amount: amountField,
+    occurredOn: dateField,
+    categoryId: optionalCategoryField,
+    status: z.enum(["pending", "settled"], { message: "Status inválido." }),
+    isRecurring: z
+      .union([z.boolean(), z.string()])
+      .optional()
+      .transform((v) => v === true || v === "true" || v === "on"),
+    dueDay: z.union([z.number(), z.string()]).optional(),
+  })
+  .transform((data, ctx) => {
+    if (!data.isRecurring) {
+      return { ...data, dueDay: null as number | null };
+    }
+
+    const rawDueDay =
+      data.dueDay === undefined || data.dueDay === null
+        ? ""
+        : String(data.dueDay).trim();
+
+    if (!rawDueDay) {
+      const dayFromDate = Number(data.occurredOn.split("-")[2]);
+      return { ...data, dueDay: dayFromDate };
+    }
+
+    const parsedDay = Number(rawDueDay);
+    if (!Number.isInteger(parsedDay) || parsedDay < 1 || parsedDay > 31) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["dueDay"],
+        message: "O dia padrão deve estar entre 1 e 31.",
+      });
+      return z.NEVER;
+    }
+
+    return { ...data, dueDay: parsedDay };
+  });
 
 export const recurringExpenseSchema = z.object({
+  type: z
+    .enum(["income", "expense"], { message: "Tipo inválido." })
+    .default("expense"),
   description: descriptionField,
   amount: amountField,
   dueDay: z.coerce

@@ -50,6 +50,9 @@ export function SummaryCards({ summary }: { summary: MonthlySummary }) {
         value={formatCentsToBRL(summary.incomeTotal)}
       >
         <p>Recebido: {formatCentsToBRL(summary.incomeReceived)}</p>
+        {summary.recurringIncome > 0 && (
+          <p>Recorrentes: {formatCentsToBRL(summary.recurringIncome)}</p>
+        )}
       </Card>
       <Card
         title="Despesas"

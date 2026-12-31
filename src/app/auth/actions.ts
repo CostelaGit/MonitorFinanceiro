@@ -1,8 +1,14 @@
 "use server";
 
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { DEFAULT_AUTHENTICATED_ROUTE } from "@/lib/auth/routes";
-import { loginSchema, signupSchema } from "@/lib/auth/schemas";
+import {
+  forgotPasswordSchema,
+  loginSchema,
+  resetPasswordSchema,
+  signupSchema,
+} from "@/lib/auth/schemas";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createClient } from "@/lib/supabase/server";
 
@@ -101,4 +107,95 @@ export async function signOutAction(): Promise<void> {
     await supabase.auth.signOut();
   }
   redirect("/login");
+}
+
+async function getRequestOrigin(): Promise<string | null> {
+  const requestHeaders = await headers();
+  const forwardedHost = requestHeaders.get("x-forwarded-host");
+  const host = forwardedHost ?? requestHeaders.get("host");
+  if (host) {
+    const proto =
+      requestHeaders.get("x-forwarded-proto") ??
+      (host.startsWith("localhost") || host.startsWith("127.0.0.1")
+        ? "http"
+        : "https");
+    return `${proto}://${host}`;
+  }
+  return process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ?? null;
+}
+
+export async function requestPasswordResetAction(
+  _prevState: AuthActionState,
+  formData: FormData
+): Promise<AuthActionState> {
+  const parsed = forgotPasswordSchema.safeParse({
+    email: String(formData.get("email") ?? ""),
+  });
+
+  if (!parsed.success) {
+    return {
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  if (!isSupabaseConfigured()) {
+    return {
+      error:
+        "Supabase não está configurado neste ambiente. Defina NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY.",
+    };
+  }
+
+  const origin = await getRequestOrigin();
+  const redirectTo = origin
+    ? `${origin}/auth/callback?next=/redefinir-senha`
+    : undefined;
+
+  const supabase = await createClient();
+  await supabase.auth.resetPasswordForEmail(
+    parsed.data.email,
+    redirectTo ? { redirectTo } : undefined
+  );
+
+  // Always return a neutral notice to avoid disclosing whether the email exists.
+  return {
+    notice:
+      "Se o e-mail estiver cadastrado, enviaremos um link para redefinir sua senha.",
+  };
+}
+
+export async function updatePasswordAction(
+  _prevState: AuthActionState,
+  formData: FormData
+): Promise<AuthActionState> {
+  const parsed = resetPasswordSchema.safeParse({
+    password: String(formData.get("password") ?? ""),
+    confirmPassword: String(formData.get("confirmPassword") ?? ""),
+  });
+
+  if (!parsed.success) {
+    return {
+      fieldErrors: parsed.error.flatten().fieldErrors,
+    };
+  }
+
+  if (!isSupabaseConfigured()) {
+    return {
+      error:
+        "Supabase não está configurado neste ambiente. Defina NEXT_PUBLIC_SUPABASE_URL e NEXT_PUBLIC_SUPABASE_ANON_KEY.",
+    };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.auth.updateUser({
+    password: parsed.data.password,
+  });
+
+  if (error) {
+    return {
+      error:
+        "Não foi possível atualizar sua senha. Solicite um novo link de recuperação.",
+    };
+  }
+
+  redirect(DEFAULT_AUTHENTICATED_ROUTE);
 }

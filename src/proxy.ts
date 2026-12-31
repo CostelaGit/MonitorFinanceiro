@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import {
   DEFAULT_AUTHENTICATED_ROUTE,
   isAuthRoute,
+  isPasswordResetRoute,
   isProtectedRoute,
 } from "@/lib/auth/routes";
 import { getSupabaseEnv } from "@/lib/supabase/config";
@@ -12,7 +13,7 @@ export async function proxy(request: NextRequest) {
   const env = getSupabaseEnv();
 
   if (!env) {
-    if (isProtectedRoute(pathname)) {
+    if (isProtectedRoute(pathname) || isPasswordResetRoute(pathname)) {
       const loginUrl = request.nextUrl.clone();
       loginUrl.pathname = "/login";
       return NextResponse.redirect(loginUrl);
@@ -48,7 +49,7 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user && isProtectedRoute(pathname)) {
+  if (!user && (isProtectedRoute(pathname) || isPasswordResetRoute(pathname))) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     return NextResponse.redirect(loginUrl);

@@ -1,6 +1,14 @@
-export const PUBLIC_ROUTES = ["/", "/login", "/signup"] as const;
+export const PUBLIC_ROUTES = [
+  "/",
+  "/login",
+  "/signup",
+  "/esqueci-senha",
+  "/auth/callback",
+] as const;
 
-export const AUTH_ROUTES = ["/login", "/signup"] as const;
+export const AUTH_ROUTES = ["/login", "/signup", "/esqueci-senha"] as const;
+
+export const PASSWORD_RESET_ROUTE = "/redefinir-senha";
 
 export const PROTECTED_ROUTE_PREFIXES = [
   "/dashboard",
@@ -18,6 +26,13 @@ export function isAuthRoute(pathname: string): boolean {
   );
 }
 
+export function isPasswordResetRoute(pathname: string): boolean {
+  return (
+    pathname === PASSWORD_RESET_ROUTE ||
+    pathname.startsWith(`${PASSWORD_RESET_ROUTE}/`)
+  );
+}
+
 export function isProtectedRoute(pathname: string): boolean {
   return PROTECTED_ROUTE_PREFIXES.some(
     (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`)
@@ -25,6 +40,6 @@ export function isProtectedRoute(pathname: string): boolean {
 }
 
 export function isPublicRoute(pathname: string): boolean {
-  if (pathname === "/") return true;
+  if (pathname === "/" || pathname === "/auth/callback") return true;
   return isAuthRoute(pathname);
 }

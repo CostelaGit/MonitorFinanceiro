@@ -22,6 +22,7 @@ export interface TransactionRecord {
 
 export interface RecurringExpenseRecord {
   id: string;
+  type: TransactionType;
   description: string;
   amount_cents: number;
   due_day: number; // 1-31
@@ -52,6 +53,7 @@ export interface ProjectedRecurringExpense {
 export interface MonthlySummary {
   incomeTotal: number;
   incomeReceived: number;
+  recurringIncome: number;
   oneTimeExpenses: number;
   recurringExpenses: number;
   debtInstallments: number;

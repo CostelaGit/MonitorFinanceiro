@@ -31,6 +31,6 @@ export interface CalendarGridCell {
 export const CALENDAR_KIND_LABELS: Record<CalendarEventKind, string> = {
   income: "Receitas",
   expense: "Despesas pontuais",
-  recurring: "Despesas recorrentes",
+  recurring: "Recorrentes",
   debt_installment: "Parcelas de dívidas",
 };

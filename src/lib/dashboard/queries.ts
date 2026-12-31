@@ -9,7 +9,7 @@ import type {
   RecurringExpenseRecord,
   TransactionRecord,
 } from "@/lib/cashflow/types";
-import { getMonthBounds, getTodayISODate } from "@/lib/date";
+import { formatYearMonth, getMonthBounds, getTodayISODate } from "@/lib/date";
 import {
   computeConsolidatedDebtSummary,
   computeDebtProjection,
@@ -34,11 +34,13 @@ import { createClient } from "@/lib/supabase/server";
 export interface DashboardData {
   year: number;
   month: number;
+  yearMonth: string;
   todayDate: string;
   cashflowSummary: MonthlySummary;
   debtSummary: ConsolidatedDebtSummary;
-  nextDebtToFinish: DebtProjection | null;
+  topDebts: DebtProjection[];
   netWorthSummary: NetWorthSummary;
+  monthEvents: CalendarEvent[];
   upcomingEvents: CalendarEvent[];
 }
 
@@ -70,7 +72,7 @@ export async function getDashboardData(
     supabase
       .from("recurring_expenses")
       .select(
-        "id, description, amount_cents, due_day, is_active, start_date, category_id"
+        "id, type, description, amount_cents, due_day, is_active, start_date, category_id"
       ),
     supabase
       .from("debts")
@@ -164,14 +166,10 @@ export async function getDashboardData(
     computeDebtProjection(d, installmentsByDebt.get(d.id) ?? [])
   );
   const debtSummary = computeConsolidatedDebtSummary(debtProjections);
-  const nextDebtToFinish =
-    debtProjections
-      .filter((p) => !p.isPaidOff && p.estimatedPayoffDate !== null)
-      .sort((a, b) =>
-        (a.estimatedPayoffDate ?? "").localeCompare(
-          b.estimatedPayoffDate ?? ""
-        )
-      )[0] ?? null;
+  const topDebts = debtProjections
+    .filter((p) => !p.isPaidOff && p.estimatedPayoffDate !== null)
+    .sort((a, b) => b.remainingBalanceCents - a.remainingBalanceCents)
+    .slice(0, 3);
 
   const series = computeNetWorthSeries(assets, snapshots, "all");
   const netWorthSummary = computeNetWorthSummary(assets, snapshots, series);
@@ -191,11 +189,13 @@ export async function getDashboardData(
   return {
     year,
     month,
+    yearMonth: formatYearMonth(year, month),
     todayDate,
     cashflowSummary,
     debtSummary,
-    nextDebtToFinish,
+    topDebts,
     netWorthSummary,
+    monthEvents,
     upcomingEvents,
   };
 }

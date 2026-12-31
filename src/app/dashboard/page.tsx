@@ -7,6 +7,7 @@ import {
   Wallet,
 } from "lucide-react";
 import Link from "next/link";
+import { CalendarView } from "@/components/calendar/calendar-view";
 import { AppShell } from "@/components/layout/app-shell";
 import { cardClass } from "@/components/ui/styles";
 import { formatCentsToBRL } from "@/lib/currency";
@@ -140,7 +141,7 @@ export default async function DashboardPage() {
                   id="prox-divida-title"
                   className="text-base font-semibold text-slate-900 dark:text-white"
                 >
-                  Próxima dívida a quitar
+                  Principais dívidas
                 </h2>
                 <Link
                   href="/dividas"
@@ -150,30 +151,36 @@ export default async function DashboardPage() {
                 </Link>
               </div>
 
-              {data.nextDebtToFinish && data.nextDebtToFinish.estimatedPayoffDate ? (
-                <div className="mt-4 space-y-2 rounded-xl border border-slate-200 p-4 dark:border-slate-800">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <p className="font-semibold text-slate-900 dark:text-white">
-                      {data.nextDebtToFinish.debt.name}
-                    </p>
-                    <span className="text-xs font-semibold text-teal-700 dark:text-teal-400">
-                      {data.nextDebtToFinish.progressPercent}% pago
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-600 dark:text-slate-400">
-                    Faltam {data.nextDebtToFinish.remainingCount} parcela
-                    {data.nextDebtToFinish.remainingCount === 1 ? "" : "s"} ·{" "}
-                    Restante:{" "}
-                    {formatCentsToBRL(
-                      data.nextDebtToFinish.remainingBalanceCents
-                    )}
-                  </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Término previsto em{" "}
-                    <strong className="text-slate-800 dark:text-slate-200">
-                      {formatDateBR(data.nextDebtToFinish.estimatedPayoffDate)}
-                    </strong>
-                  </p>
+              {data.topDebts.length > 0 ? (
+                <div className="mt-4 space-y-3">
+                  {data.topDebts.map((debtItem) => (
+                    <div
+                      key={debtItem.debt.id}
+                      className="space-y-1.5 rounded-xl border border-slate-200 p-4 dark:border-slate-800"
+                    >
+                      <div className="flex items-baseline justify-between gap-2">
+                        <p className="font-semibold text-slate-900 dark:text-white">
+                          {debtItem.debt.name}
+                        </p>
+                        <span className="text-xs font-semibold text-teal-700 dark:text-teal-400">
+                          {debtItem.progressPercent}% pago
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-600 dark:text-slate-400">
+                        Faltam {debtItem.remainingCount} parcela
+                        {debtItem.remainingCount === 1 ? "" : "s"} · Restante:{" "}
+                        {formatCentsToBRL(debtItem.remainingBalanceCents)}
+                      </p>
+                      {debtItem.estimatedPayoffDate && (
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                          Término previsto em{" "}
+                          <strong className="text-slate-800 dark:text-slate-200">
+                            {formatDateBR(debtItem.estimatedPayoffDate)}
+                          </strong>
+                        </p>
+                      )}
+                    </div>
+                  ))}
                 </div>
               ) : (
                 <p className="mt-4 rounded-xl border border-dashed border-slate-300 p-5 text-center text-xs text-slate-500 dark:border-slate-700 dark:text-slate-400">
@@ -234,6 +241,34 @@ export default async function DashboardPage() {
               )}
             </section>
           </div>
+
+          <section className={cardClass} aria-labelledby="dashboard-calendario-title">
+            <div className="mb-4 flex items-center justify-between">
+              <h2
+                id="dashboard-calendario-title"
+                className="flex items-center gap-2 text-base font-semibold text-slate-900 dark:text-white"
+              >
+                <CalendarDays className="h-4 w-4 text-teal-600" aria-hidden="true" />
+                Calendário do mês
+              </h2>
+              <Link
+                href="/calendario"
+                className="inline-flex items-center gap-1 text-xs font-medium text-teal-700 hover:underline dark:text-teal-400"
+              >
+                Abrir calendário <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+
+            <CalendarView
+              key={data.yearMonth}
+              year={data.year}
+              month={data.month}
+              yearMonth={data.yearMonth}
+              initialSelectedDate={data.todayDate}
+              todayDate={data.todayDate}
+              events={data.monthEvents}
+            />
+          </section>
         </div>
       </main>
     </AppShell>

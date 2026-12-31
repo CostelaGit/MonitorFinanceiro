@@ -11,6 +11,7 @@ function recurring(
 ): RecurringExpenseRecord {
   return {
     id: "rec-1",
+    type: "expense",
     description: "Aluguel",
     amount_cents: 150000,
     due_day: 10,
@@ -208,6 +209,7 @@ describe("computeMonthlySummary", () => {
     expect(summary).toEqual({
       incomeTotal: 600000,
       incomeReceived: 500000,
+      recurringIncome: 0,
       oneTimeExpenses: 30000,
       recurringExpenses: 160000,
       debtInstallments: 60000,
@@ -216,6 +218,72 @@ describe("computeMonthlySummary", () => {
       netBalance: 350000,
       realizedBalance: 280000,
     });
+  });
+
+  it("includes recurring income (projected and settled) in incomeTotal without double counting", () => {
+    const recurringIncomeRule = recurring({
+      id: "rec-sal",
+      type: "income",
+      description: "Salário",
+      amount_cents: 500000,
+      due_day: 5,
+      start_date: "2027-01-03",
+    });
+    const linkedJan = tx({
+      id: "tx-sal-jan",
+      type: "income",
+      description: "Salário",
+      amount_cents: 500000,
+      occurred_on: "2027-01-03",
+      status: "settled",
+      recurring_expense_id: "rec-sal",
+    });
+
+    const janProjected = projectRecurringExpenses(
+      [recurringIncomeRule],
+      [linkedJan],
+      2027,
+      1
+    );
+    expect(janProjected).toHaveLength(1);
+    expect(janProjected[0]).toMatchObject({
+      dueDate: "2027-01-03",
+      status: "settled",
+      isProjected: false,
+    });
+
+    const janSummary = computeMonthlySummary({
+      year: 2027,
+      month: 1,
+      transactions: [linkedJan],
+      projectedRecurring: janProjected,
+    });
+    expect(janSummary.incomeTotal).toBe(500000);
+    expect(janSummary.incomeReceived).toBe(500000);
+    expect(janSummary.recurringIncome).toBe(500000);
+    expect(janSummary.expenseTotal).toBe(0);
+
+    const febProjected = projectRecurringExpenses(
+      [recurringIncomeRule],
+      [linkedJan],
+      2027,
+      2
+    );
+    expect(febProjected[0]).toMatchObject({
+      dueDate: "2027-02-05",
+      status: "pending",
+      isProjected: true,
+    });
+
+    const febSummary = computeMonthlySummary({
+      year: 2027,
+      month: 2,
+      transactions: [],
+      projectedRecurring: febProjected,
+    });
+    expect(febSummary.incomeTotal).toBe(500000);
+    expect(febSummary.incomeReceived).toBe(0);
+    expect(febSummary.recurringIncome).toBe(500000);
   });
 
   it("returns zeros for an empty month", () => {

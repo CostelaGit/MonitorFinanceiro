@@ -37,7 +37,6 @@ export function projectRecurringExpenses(
   for (const transaction of transactions) {
     if (
       transaction.recurring_expense_id &&
-      transaction.type === "expense" &&
       isInMonth(transaction.occurred_on, year, month) &&
       !linkedByRecurring.has(transaction.recurring_expense_id)
     ) {
@@ -109,22 +108,29 @@ export function computeMonthlySummary(input: {
   let oneTimePaid = 0;
 
   for (const t of monthTransactions) {
+    // Transactions already represented by a recurring projection are not double counted.
+    if (linkedIds.has(t.id)) continue;
     if (t.type === "income") {
       incomeTotal += t.amount_cents;
       if (t.status === "settled") incomeReceived += t.amount_cents;
       continue;
     }
-    // Expense transactions already represented by a recurring projection are not double counted.
-    if (linkedIds.has(t.id)) continue;
     oneTimeExpenses += t.amount_cents;
     if (t.status === "settled") oneTimePaid += t.amount_cents;
   }
 
+  let recurringIncome = 0;
   let recurringExpenses = 0;
   let recurringPaid = 0;
   for (const p of projectedRecurring) {
-    recurringExpenses += p.amountCents;
-    if (p.status === "settled") recurringPaid += p.amountCents;
+    if (p.recurring.type === "income") {
+      recurringIncome += p.amountCents;
+      incomeTotal += p.amountCents;
+      if (p.status === "settled") incomeReceived += p.amountCents;
+    } else {
+      recurringExpenses += p.amountCents;
+      if (p.status === "settled") recurringPaid += p.amountCents;
+    }
   }
 
   let debtTotal = 0;
@@ -141,6 +147,7 @@ export function computeMonthlySummary(input: {
   return {
     incomeTotal,
     incomeReceived,
+    recurringIncome,
     oneTimeExpenses,
     recurringExpenses,
     debtInstallments: debtTotal,

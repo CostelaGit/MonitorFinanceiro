@@ -67,7 +67,7 @@ export function buildMonthlyCalendarEvents(input: {
       kind: "recurring",
       title: p.recurring.description,
       amountCents: p.amountCents,
-      direction: "outflow",
+      direction: p.recurring.type === "income" ? "inflow" : "outflow",
       status: p.status,
       isProjected: p.isProjected,
     });

@@ -1,9 +1,8 @@
-import { createCategoryAction, createRecurringExpenseAction, createTransactionAction } from "@/app/transacoes/actions";
+import { createCategoryAction, createTransactionAction } from "@/app/transacoes/actions";
 import { AppShell } from "@/components/layout/app-shell";
 import { CategoryForm } from "@/components/cashflow/category-form";
 import { CategoryList } from "@/components/cashflow/category-list";
 import { MonthNav } from "@/components/cashflow/month-nav";
-import { RecurringForm } from "@/components/cashflow/recurring-form";
 import { RecurringList } from "@/components/cashflow/recurring-list";
 import { SummaryCards } from "@/components/cashflow/summary-cards";
 import { TransactionForm } from "@/components/cashflow/transaction-form";
@@ -101,6 +100,7 @@ export default async function TransacoesPage({
               categories={data.categories}
               idPrefix="new-tx"
               submitLabel="Adicionar lançamento"
+              allowRecurring
               defaults={{
                 type: "expense",
                 description: "",
@@ -113,45 +113,23 @@ export default async function TransacoesPage({
           </section>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          <section className={`${cardClass} lg:col-span-2`} aria-labelledby="recorrentes-title">
-            <h2 id="recorrentes-title" className="text-base font-semibold text-slate-900 dark:text-white">
-              Despesas recorrentes
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Contas mensais projetadas automaticamente. Pausar uma conta interrompe as projeções
-              futuras sem apagar pagamentos já registrados.
-            </p>
-            <div className="mt-2">
-              <RecurringList
-                recurringExpenses={data.recurringExpenses}
-                projected={projected}
-                categories={data.categories}
-                yearMonth={yearMonth}
-              />
-            </div>
-          </section>
-
-          <section className={cardClass} aria-labelledby="nova-recorrente-title">
-            <h2 id="nova-recorrente-title" className="mb-3 text-base font-semibold text-slate-900 dark:text-white">
-              Nova despesa recorrente
-            </h2>
-            <RecurringForm
-              key={yearMonth}
-              action={createRecurringExpenseAction}
+        <section className={cardClass} aria-labelledby="recorrentes-title">
+          <h2 id="recorrentes-title" className="text-base font-semibold text-slate-900 dark:text-white">
+            Recorrentes
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Receitas e despesas mensais projetadas automaticamente. Pausar um item interrompe as projeções
+            futuras sem apagar lançamentos já registrados.
+          </p>
+          <div className="mt-2">
+            <RecurringList
+              recurringExpenses={data.recurringExpenses}
+              projected={projected}
               categories={data.categories}
-              idPrefix="new-rec"
-              submitLabel="Adicionar recorrente"
-              defaults={{
-                description: "",
-                amount: "",
-                dueDay: "10",
-                startDate: formatISODate({ year, month, day: 1 }),
-                categoryId: "",
-              }}
+              yearMonth={yearMonth}
             />
-          </section>
-        </div>
+          </div>
+        </section>
 
         <div className="grid gap-6 lg:grid-cols-3">
           <section className={`${cardClass} lg:col-span-2`} aria-labelledby="categorias-title">

@@ -45,6 +45,53 @@ export async function createTransactionAction(
   if (!parsed.success) return fieldErrorsFrom(parsed.error, raw);
 
   const { supabase, userId } = await getAuthenticatedClient();
+
+  if (parsed.data.isRecurring) {
+    const dueDay =
+      parsed.data.dueDay ?? Number(parsed.data.occurredOn.split("-")[2]);
+    const { data: createdRecurring, error: recurringError } = await supabase
+      .from("recurring_expenses")
+      .insert({
+        user_id: userId,
+        type: parsed.data.type,
+        description: parsed.data.description,
+        amount_cents: parsed.data.amount,
+        due_day: dueDay,
+        start_date: parsed.data.occurredOn,
+        category_id: parsed.data.categoryId,
+        is_active: true,
+      })
+      .select("id")
+      .single();
+
+    if (recurringError || !createdRecurring) {
+      return { error: SAVE_ERROR, values: raw };
+    }
+
+    const { error: txError } = await supabase.from("transactions").insert({
+      user_id: userId,
+      type: parsed.data.type,
+      description: parsed.data.description,
+      amount_cents: parsed.data.amount,
+      occurred_on: parsed.data.occurredOn,
+      category_id: parsed.data.categoryId,
+      status: parsed.data.status,
+      recurring_expense_id: createdRecurring.id,
+    });
+
+    if (txError) {
+      await supabase
+        .from("recurring_expenses")
+        .delete()
+        .eq("id", createdRecurring.id)
+        .eq("user_id", userId);
+      return { error: SAVE_ERROR, values: raw };
+    }
+
+    revalidateCashflow();
+    return { success: "Lançamento recorrente adicionado.", submittedAt: Date.now() };
+  }
+
   const { error } = await supabase.from("transactions").insert({
     user_id: userId,
     type: parsed.data.type,
@@ -168,6 +215,7 @@ export async function createRecurringExpenseAction(
   const { supabase, userId } = await getAuthenticatedClient();
   const { error } = await supabase.from("recurring_expenses").insert({
     user_id: userId,
+    type: parsed.data.type,
     description: parsed.data.description,
     amount_cents: parsed.data.amount,
     due_day: parsed.data.dueDay,
@@ -178,7 +226,7 @@ export async function createRecurringExpenseAction(
   if (error) return { error: SAVE_ERROR, values: raw };
 
   revalidateCashflow();
-  return { success: "Despesa recorrente adicionada.", submittedAt: Date.now() };
+  return { success: "Item recorrente adicionado.", submittedAt: Date.now() };
 }
 
 export async function updateRecurringExpenseAction(
@@ -194,6 +242,7 @@ export async function updateRecurringExpenseAction(
   const { error } = await supabase
     .from("recurring_expenses")
     .update({
+      type: parsed.data.type,
       description: parsed.data.description,
       amount_cents: parsed.data.amount,
       due_day: parsed.data.dueDay,
@@ -205,7 +254,7 @@ export async function updateRecurringExpenseAction(
   if (error) return { error: SAVE_ERROR, values: raw };
 
   revalidateCashflow();
-  return { success: "Despesa recorrente atualizada.", submittedAt: Date.now() };
+  return { success: "Item recorrente atualizado.", submittedAt: Date.now() };
 }
 
 export async function setRecurringExpenseActiveAction(
@@ -246,7 +295,7 @@ export async function markRecurringExpensePaidAction(
 
   const { data: recurring } = await supabase
     .from("recurring_expenses")
-    .select("id, description, amount_cents, due_day, category_id")
+    .select("id, type, description, amount_cents, due_day, category_id")
     .eq("id", recurringId)
     .eq("user_id", userId)
     .maybeSingle();
@@ -254,7 +303,7 @@ export async function markRecurringExpensePaidAction(
 
   await supabase.from("transactions").insert({
     user_id: userId,
-    type: "expense",
+    type: recurring.type,
     description: recurring.description,
     amount_cents: Number(recurring.amount_cents),
     occurred_on: resolveDueDate(year, month, Number(recurring.due_day)),
